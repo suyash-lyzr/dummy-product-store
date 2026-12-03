@@ -1,6 +1,59 @@
 .hero { height: 650px; }
 .hero-art { min-height: 0; }
 
+html { color-scheme: light; }
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --background: hsl(35 13% 10%);
+  --surface: hsl(34 11% 15%);
+  --surface-strong: hsl(34 10% 21%);
+  --foreground: hsl(38 30% 91%);
+  --muted: hsl(35 12% 65%);
+  --primary: hsl(38 30% 91%);
+  --primary-foreground: hsl(35 13% 10%);
+  --accent: hsl(17 68% 59%);
+  --border: hsl(34 10% 25%);
+  --shadow: 0 18px 50px hsl(30 30% 2% / 0.45);
+}
+
+body, .announcement, .cart-drawer, .spotlight, .category, .cart-btn, .button, .badge, .theme-toggle {
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.theme-toggle {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0 13px;
+  color: var(--foreground);
+  background: transparent;
+  font: 500 12px "Figtree", sans-serif;
+  cursor: pointer;
+}
+
+.theme-icon {
+  width: 13px;
+  height: 13px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  box-shadow: inset -4px -3px 0 -1px var(--background);
+}
+
+html[data-theme="dark"] .theme-icon {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px hsl(17 68% 59% / 0.12);
+}
+
+html[data-theme="dark"] .hero-art img,
+html[data-theme="dark"] .product-image img { filter: brightness(0.86) saturate(0.88); }
+
+.hero-art img, .product-image img { transition: filter 180ms ease, transform 500ms ease; }
+
 @media (max-width: 900px) {
   .hero { height: auto; }
   .hero-art { min-height: 520px; }
@@ -8,4 +61,6 @@
 
 @media (max-width: 560px) {
   .hero-art { min-height: 430px; }
+  .theme-label { display: none; }
+  .theme-toggle { width: 42px; justify-content: center; padding: 0; }
 }

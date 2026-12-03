@@ -13,6 +13,7 @@ Last updated: 2026-12-03
 - Preset: Warm Sand, tuned with espresso ink and persimmon accent
 - Background: `#FAF8F5`; surface: `#F0EBE3`; foreground: `#211F1B`
 - Primary: `#211F1B`; accent: `#D9623B`; muted: `#7C7469`; rule: `#D8CFC1`
+- Dark mode (“Ember Night”): warm charcoal background, bone foreground, copper-orange accent, and low-contrast umber rules. Product imagery is gently dimmed and desaturated rather than inverted.
 
 ### Typography
 
@@ -43,4 +44,5 @@ Last updated: 2026-12-03
 ### Implementation notes
 
 - Use semantic CSS variables for every color and shadow.
+- Respect the saved theme first and the operating-system preference on first visit; avoid a flash of the wrong theme.
 - Preserve this styleguide unless the user explicitly changes direction.

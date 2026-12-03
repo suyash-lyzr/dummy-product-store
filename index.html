@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Common Form — Considered Goods</title>
   <meta name="description" content="Shop thoughtfully designed objects for daily rituals, from homeware to personal accessories." />
+  <script>
+    (() => {
+      const savedTheme = localStorage.getItem('common-form-theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = savedTheme || (prefersDark ? 'dark' : 'light');
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
@@ -19,6 +26,9 @@
       <a href="#shop">New in</a><a href="#shop">Home</a><a href="#shop">Wear</a><a href="#about">About</a>
     </nav>
     <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode" aria-pressed="false">
+        <span class="theme-icon" aria-hidden="true"></span><span class="theme-label">Dark</span>
+      </button>
       <button class="icon-btn" id="searchToggle" aria-label="Search products">⌕</button>
       <button class="cart-btn" id="cartToggle">Bag <span id="cartCount">0</span></button>
     </div>
