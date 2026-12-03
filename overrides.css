@@ -1,0 +1,11 @@
+.hero { height: 650px; }
+.hero-art { min-height: 0; }
+
+@media (max-width: 900px) {
+  .hero { height: auto; }
+  .hero-art { min-height: 520px; }
+}
+
+@media (max-width: 560px) {
+  .hero-art { min-height: 430px; }
+}
